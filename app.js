@@ -87,6 +87,9 @@ app.use('/departments', departmentRoutes);
 app.use('/admin',adminRoutes);
 
 app.get("/", (req, res) => res.send("Working..."));
+const PORT = process.env.PORT || 3000;
 
 
-app.listen(8080, () => console.log(`🚀 Server running at http://localhost:8080`));
+
+
+app.listen(PORT,"0.0.0.0", () => console.log(`🚀 Server running at http://localhost:${PORT}`));
