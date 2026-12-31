@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head> <link rel = "stylesheet" href="css/login.css"/></head>
+    <body>
+        <% if (success && success.length > 0) { %>
+            <div class="flash-message success"><%= success %></div>
+          <% } %>
+          <% if (error && error.length > 0) { %>
+            <div class="flash-message error"><%= error %></div>
+          <% } %>
+
+        <div class="contentframe">
+            
+           <div class = "leftframe">
+                <div class="heading">Welcome!</div>
+                <form id="loginForm" method="post" action="/login">
+
+                    <div class = "usernameframe">
+                        <div class = "inputhead">Username</div>
+                        <input name="username" type = "text" class = "inputfield" placeholder="Enter Username"/>
+                    </div>
+    
+                    <div class = "passwordframe">
+                        <div class = "inputhead">Password</div>
+                        <input name="password" type = "password" class = "inputfield" placeholder="Enter Password"/>
+                        <!-- <img class = "eye" src = "assets/EyeIconForPassword.png"/> -->
+                    </div>
+    
+                    <button class = "loginbutt">Log In</button>
+                </form>
+
+
+
+                <div class = "signupframe">
+                    <div class = "message">New User? Sign Up here...</div>
+                    <form method="get" action="/signup">
+                        <button class = "signupbutt" >Sign Up</button>
+                    </form>
+                </div>
+           </div>
+
+            <img class = "loginimg" src="assets/LogInStockImage.jpg"/>
+        
+        </div>
+
+        <script>
+            // Auto-hide flash messages after 2 seconds
+            setTimeout(() => {
+              const flashMessages = document.querySelectorAll('.flash-message');
+              flashMessages.forEach(msg => {
+                msg.style.transition = "opacity 0.5s ease-out";
+                msg.style.opacity = "0";
+                setTimeout(() => msg.remove(), 500); // Remove from DOM after fade out
+              });
+            }, 1000);
+          </script>
+    </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="css/signup.css" />
+</head>
+<body>
+  <div class="contentframe">
+    <div class="leftframe">
+      <div class="heading">Register!</div>
+      <form method="post" action="/signup">
+        <% if (success && success.length > 0) { %>
+          <div class="flash-message success"><%= success %></div>
+        <% } %>
+        <% if (error && error.length > 0) { %>
+          <div class="flash-message error"><%= error %></div>
+        <% } %>
+        <!-- First Name -->
+        <div class="firstnameframe">
+          <div class="inputhead">First Name</div>
+          <input name="firstname" type="text" class="inputfield" placeholder="Enter First Name" />
+        </div>
+
+        <!-- Last Name -->
+        <div class="lastnameframe">
+          <div class="inputhead">Last Name</div>
+          <input name="lastname" type="text" class="inputfield" placeholder="Enter Last Name" />
+        </div>
+
+        <!-- Email -->
+        <div class="emailframe">
+          <div class="inputhead">Email ID</div>
+          <input name="email" type="text" class="inputfield" placeholder="Enter Email Id" />
+        </div>
+
+        <!-- Username -->
+        <div class="usernameframe">
+          <div class="inputhead">Username</div>
+          <input name="username" type="text" class="inputfield" placeholder="Enter Username" />
+        </div>
+
+        <!-- Password -->
+        <div class="passwordframe">
+          <div class="inputhead">Password</div>
+          <input name="password" type="password" class="inputfield" placeholder="Enter Password" />
+        </div>
+
+        <button class="signupbutt">Sign Up</button>
+      </form>
+
+      <!-- Log In Link -->
+      <div class="loginframe">
+        <div class="message">Already have an account?</div>
+        <form method="get" action="/login">
+          <button class="loginbutt">Log In</button>
+        </form>
+      </div>
+    </div>
+
+    <img class="signupimg" src="assets/SignUp.jpg" />
+  </div>
+</body>
+</html>

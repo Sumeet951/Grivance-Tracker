@@ -1,0 +1,148 @@
+body {
+    display: flex;
+    width: 90rem;
+    padding-bottom: 19.125rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 5.5rem;
+    background: rgb(72, 235, 195);   
+  }
+  
+  .contentframe {
+    display: flex;
+    margin-top: 8.62rem;
+    width: 66.5rem;
+    height: 45rem; /* Increased height to accommodate more fields */
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6.125rem;
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.60);
+  }
+  
+  .leftframe {
+    width: 21.5rem;
+    height: 100%;
+    position: relative;
+  }
+  
+  .heading {
+    display: flex;
+    width: 100%;
+    height: 4.125rem;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    text-align: center;
+    font-family: "Open Sans";
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 1.25rem;
+  }
+  
+  .inputfield {
+    box-sizing: border-box;
+    width: 100%;
+    height: 3.125rem;
+    margin-top: 0.81rem;
+    padding: 0 2rem;
+    border-radius: 1.875rem;
+    border: 1px solid #2BAB83;
+    background: #FFF;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-weight: 300;
+  }
+  
+  .inputhead {
+    margin-left: 0.5rem;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-weight: 700;
+    color: #000;
+  }
+  
+  .firstnameframe {
+    position: absolute;
+    top: 5.5rem;
+    width: 100%;
+    height: 6.375rem;
+  }
+  
+  .lastnameframe {
+    position: absolute;
+    top: 10.75rem;
+    width: 100%;
+    height: 6.375rem;
+  }
+  
+  .emailframe {
+    position: absolute;
+    top: 16rem;
+    width: 100%;
+    height: 6.375rem;
+  }
+  
+  .usernameframe {
+    position: absolute;
+    top: 21.25rem;
+    width: 100%;
+    height: 6.375rem;
+  }
+  
+  .passwordframe {
+    position: absolute;
+    top: 26.5rem;
+    width: 100%;
+    height: 6.375rem;
+  }
+  
+  .signupbutt {
+    position: absolute;
+    top: 33.25rem;
+    width: 10.3125rem;
+    height: 2.5rem;
+    left: 5.6rem;
+    border-radius: 1.875rem;
+    border: 0;
+    color: #FFF;    
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-weight: 700;
+    background-image: linear-gradient(90deg, #1DA684 0%, rgba(190, 220, 124, 0.99) 98.66%);
+  }
+  
+  .loginframe {
+    position: absolute;
+    top: 39rem;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .message {
+    font-family: "Open Sans";
+    font-size: 0.75rem;
+    font-weight: 300;
+    margin-bottom: 0.25rem;
+    color: #000;
+  }
+  
+  .loginbutt {
+    width: 10.3125rem;
+    height: 2.5rem;
+    border-radius: 1.875rem;
+    border: 1px solid #2BAB83;
+    background: rgba(255, 255, 255, 0.60);
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-weight: 600;
+    color: #171414;
+  }
+  
+  .signupimg {
+    width: 32.8125rem;
+    height: 45rem;
+    border-radius: 1.25rem;
+  }
+  

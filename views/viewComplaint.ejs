@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>View Complaints</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+      padding: 0 20px;
+    }
+    .navbar {
+      background-color: #285348;
+      color: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+    }
+
+    .logo-section {
+      background-color: #18a7b5;
+      height: 100%;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .logo-main {
+      font-size: 26px;
+      margin-bottom: -4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      margin-left: 30px;
+      flex-grow: 1;
+    }
+
+    .nav-links a,
+    .profile-section a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      background-color: #fafafa;
+      transition: border-color 0.3s ease;
+    }
+
+    select:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    #complaint-details {
+      margin-top: 25px;
+      background-color: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      display: none;
+    }
+
+    #complaint-details h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #34495e;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+    }
+
+    #complaint-details p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .status-pending {
+      background-color: #ffc107;
+    }
+
+    .status-in-progress {
+      background-color: #17a2b8;
+    }
+
+    .status-resolved {
+      background-color: #28a745;
+    }
+    .status-reject{
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-section">
+          <div class="logo-text">
+            <div class="logo-main">te</div>
+            <div class="logo-sub">technovent</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="/home"><i class="fas fa-home"></i> Home</a>
+          <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+        </nav>
+        <div class="profile-section">
+          <a href="/profile"><i class="fas fa-user-circle"></i>
+            <% if (currentUser) { %>
+              <%= currentUser.firstname %>
+            <% } else { %>
+              Profile
+            <% } %>
+          </a>
+        </div>
+      </header>
+
+  <h2>View Complaints</h2>
+
+  <div class="form-container">
+    <label for="complaint-select">Select Complaint</label>
+    <select id="complaint-select" onchange="updateComplaintDetails(this)">
+      <option value="">-- Select a Complaint --</option>
+      <% if (complaints && complaints.length > 0) { %>
+        <% complaints.forEach(complaint => { %>
+          <option value="<%= complaint.id %>"
+                  data-status="<%= complaint.status %>"
+                  data-department="<%= complaint.department %>">
+            <%= complaint.title %> - <%= complaint.department %>
+          </option>
+        <% }); %>
+      <% } else { %>
+        <option disabled>No complaints available</option>
+      <% } %>
+    </select>
+
+    <div id="complaint-details">
+      <h3>Complaint Details</h3>
+      <p><strong>Title:</strong> <span id="detail-title"></span></p>
+      <p><strong>Department:</strong> <span id="detail-department"></span></p>
+      <p><strong>Status:</strong> <span id="detail-status" class="status-badge"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function updateComplaintDetails(selectElement) {
+      const selectedOption = selectElement.options[selectElement.selectedIndex];
+      const detailsDiv = document.getElementById("complaint-details");
+
+      if (selectedOption && selectedOption.value) {
+        const titleText = selectedOption.text.split(' - ')[0];
+        const department = selectedOption.getAttribute("data-department");
+        const status = selectedOption.getAttribute("data-status");
+
+        document.getElementById("detail-title").textContent = titleText;
+        document.getElementById("detail-department").textContent = department;
+
+        const statusSpan = document.getElementById("detail-status");
+        statusSpan.textContent = status;
+        statusSpan.className = "status-badge";
+
+        if (status === "Pending") {
+          statusSpan.classList.add("status-pending");
+        } else if (status === "In Progress") {
+          statusSpan.classList.add("status-in-progress");
+        } else if (status === "Resolved") {
+          statusSpan.classList.add("status-resolved");
+          
+        }
+        else if (status === "Rejected") {
+          statusSpan.classList.add("status-reject");
+          
+        }
+        
+
+        detailsDiv.style.display = "block";
+      } else {
+        detailsDiv.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Complaint</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background-color: #285348;
+      color: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      width: 100%;
+      padding: 0 20px;
+      justify-content: space-between;
+    }
+
+    .form-container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      margin: 40px auto 0;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .form-header img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .form-header h2 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #28c4aa;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .type-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .type-button {
+      flex: 1;
+      padding: 8px 0;
+      font-weight: 600;
+      border: 1px solid #28c4aa;
+      border-radius: 20px;
+      background-color: white;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .type-button.active {
+      background: linear-gradient(to right, #30c997, #a8e063);
+      color: white;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .submit-btn,
+    .cancel-btn {
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid #28c4aa;
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, #30c997, #a8e063);
+      color: white;
+      border: none;
+    }
+
+    .cancel-btn {
+      background: white;
+      color: #444;
+    }
+
+    .suggestion-box {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #28c4aa;
+      width: 100%;
+      max-height: 150px;
+      overflow-y: auto;
+      border-radius: 6px;
+      z-index: 10;
+    }
+
+    .suggestion-box div {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .suggestion-box div:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="form-header">
+      <img src="Assets/registerlogo.png" alt="Register Logo">
+      <h2>Register Complaint</h2>
+    </div>
+
+    <form method="POST" action="/register-complaint">
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select name="department" id="department" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="water">Water Supply</option>
+                <option value="electricity">Electricity</option>
+                <option value="roads">Roadways</option>
+                <option value="sanitation">Sanitation</option>
+                <option value="transport">Transport</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="education">Education</option>
+                <option value="environment">Environment</option>
+                <option value="publicworks">Public Works</option>
+                <option value="telecom">Telecom</option>
+                <option value="food">Food Safety</option>
+                <option value="police">Police</option>
+                <option value="fire">Fire Department</option>
+                <option value="civil">Civil Infrastructure</option>
+              
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input name="title" type="text" id="title" placeholder="Enter Title" autocomplete="off" required>
+        <div id="suggestions" class="suggestion-box" style="display: none;"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Type</label>
+        <input type="hidden" name="type" id="typeInput" value="Grievance">
+        <div class="type-buttons">
+          <button type="button" class="type-button active" data-type="Grievance" onclick="selectType(this)">Grievance</button>
+          <button type="button" class="type-button" data-type="Suggestion" onclick="selectType(this)">Suggestion</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea name="description" id="description" placeholder="Enter Description" required></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="submit-btn">Submit</button>
+        <button type="button" class="cancel-btn" onclick="window.location.href='/home';">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const departmentTitles = {
+  water: [
+    "Low water pressure",
+    "Water leakage",
+    "No water supply",
+    "Dirty water issue",
+    "Broken water pipeline",
+    "Overflowing water tank",
+    "Slow water drainage"
+  ],
+  electricity: [
+    "Power outage",
+    "Streetlight not working",
+    "Electric sparks",
+    "Voltage fluctuation",
+    "Transformer failure",
+    "Frequent power cuts",
+    "Electric meter malfunction"
+  ],
+  roads: [
+    "Potholes on street",
+    "Damaged footpath",
+    "Blocked road",
+    "Broken speed bump",
+    "Faded zebra crossing",
+    "Street flooding",
+    "Unmarked construction zone"
+  ],
+  sanitation: [
+    "Overflowing garbage bin",
+    "Irregular garbage pickup",
+    "Littering in public area",
+    "Open sewage",
+    "Fly/mosquito infestation",
+    "Clogged drains"
+  ],
+  transport: [
+    "Bus delay",
+    "Broken bus stop shelter",
+    "Overcrowded buses",
+    "Auto-rickshaw refusal",
+    "Unregistered cab drivers",
+    "Non-functional traffic signals"
+  ],
+  healthcare: [
+    "Unavailable doctor",
+    "Unclean hospital ward",
+    "Expired medicines",
+    "Delayed ambulance service",
+    "Overcharging in hospitals",
+    "Medical negligence"
+  ],
+  education: [
+    "Lack of teaching staff",
+    "Unclean classrooms",
+    "Damaged school infrastructure",
+    "Unfair grading",
+    "No access to school toilets",
+    "Lack of online resources"
+  ],
+  environment: [
+    "Tree cutting",
+    "Illegal dumping",
+    "Air pollution complaint",
+    "Noise pollution",
+    "Burning garbage",
+    "Waterbody contamination"
+  ],
+  publicworks: [
+    "Delayed construction work",
+    "Broken public toilets",
+    "Leaking public taps",
+    "Non-functional elevators in public buildings"
+  ],
+  telecom: [
+    "Call drops",
+    "Poor network signal",
+    "Internet outage",
+    "Overbilling",
+    "SIM activation delay"
+  ],
+  food: [
+    "Expired product sold",
+    "Unhygienic food served",
+    "Fake food labeling",
+    "Overpriced items at canteens"
+  ],
+  police: [
+    "Delayed response",
+    "Unregistered FIR",
+    "Misbehavior by officer",
+    "Lack of patrolling"
+  ],
+  fire: [
+    "Delayed fire brigade",
+    "Non-functional hydrants",
+    "Fire safety violation",
+    "Blocked fire exits"
+  ],
+  civil: [
+    "Illegal construction",
+    "Violation of building code",
+    "Structural instability",
+    "Pending approvals"
+  ]
+};
+
+
+    const departmentSelect = document.getElementById("department");
+    const titleInput = document.getElementById("title");
+    const suggestionsBox = document.getElementById("suggestions");
+
+    titleInput.addEventListener("focus", showSuggestions);
+    titleInput.addEventListener("input", showSuggestions);
+
+    function showSuggestions() {
+      const dept = departmentSelect.value;
+      const input = titleInput.value.toLowerCase();
+      suggestionsBox.innerHTML = "";
+
+      if (!dept || !departmentTitles[dept]) {
+        suggestionsBox.style.display = "none";
+        return;
+      }
+
+      const matched = departmentTitles[dept].filter(item =>
+        item.toLowerCase().includes(input)
+      );
+
+      if (matched.length === 0) {
+        suggestionsBox.style.display = "none";
+        return;
+      }
+
+      matched.forEach(title => {
+        const div = document.createElement("div");
+        div.textContent = title;
+        div.onclick = () => {
+          titleInput.value = title;
+          suggestionsBox.style.display = "none";
+        };
+        suggestionsBox.appendChild(div);
+      });
+
+      suggestionsBox.style.display = "block";
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!titleInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+        suggestionsBox.style.display = "none";
+      }
+    });
+
+    function selectType(button) {
+      document.querySelectorAll('.type-button').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('typeInput').value = button.getAttribute('data-type');
+    }
+  </script>
+</body>
+</html>

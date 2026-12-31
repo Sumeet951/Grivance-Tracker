@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <link rel="stylesheet" href="./css/profile.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-section">
+      <strong>technovent</strong>
+    </div>
+    <nav class="nav-links">
+      <a href="/home"><i class="fas fa-home"></i> Home</a>
+      <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+    </nav>
+    <div class="profile-section">
+      <a href="/profile"><i class="fas fa-user-circle"></i>
+        <% if (currentUser) { %>
+          <%= currentUser.firstname %>
+        <% } else { %>
+          Profile
+        <% } %>
+      </a>
+    </div>
+  </header>
+
+  <!-- Flash messages -->
+  <% if (success && success.length > 0) { %>
+    <div class="flash-message success"><%= success %></div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="flash-message error"><%= error %></div>
+  <% } %>
+
+  <div class="profile-container">
+    <div class="avatar"><i class="fas fa-user"></i></div>
+    <div class="user-text">
+      <h2><%= currentUser.firstname %> <%= currentUser.lastname %></h2>
+      <p><%= currentUser.email %></p>
+    </div>
+    <form method="get" action="/update/profile">
+      <button class="edit-button">Edit</button>
+    </form>
+  </div>
+
+  <div class="form-container">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" value="<%= currentUser.firstname %>" disabled />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" value="<%= currentUser.lastname %>" disabled />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" value="<%= currentUser.username %>" disabled />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" value="<%= currentUser.email %>" disabled />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group full-width">
+        <label>Address</label>
+        <textarea disabled><%= currentUser.address %></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="grievance-section">
+    <h2>Your Grievances:</h2>
+    <% for (let complaint of complaints) { %>
+      <div class="grievance-card"
+     data-description="<%= complaint.description %>"
+     data-status="<%= complaint.status %>"
+     data-department="<%= complaint.department %>">
+  <div class="grievance-info">
+    <h3><%= complaint.title %></h3>
+    <p>To: <%= complaint.department %></p>
+  </div>
+  <div class="grievance-id">ID: <%= complaint._id.toString().slice(-4) %></div>
+  <button class="view-btn">View</button>
+</div>
+    <% } %>
+  </div>
+
+  <!-- Contact Popup -->
+  <div id="contact-card" class="contact-card">
+    <div class="card-header">
+      <h3 id="contact-department">Department</h3>
+      <button onclick="closeContactCard()" class="close-btn">&times;</button>
+    </div>
+    <div class="card-body">
+      <p><strong>Email:</strong> <span id="contact-email"></span></p>
+      <p><strong>Description:</strong> <span id="contact-description"></span></p>
+      <p><strong>Status:</strong> <span id="contact-status"></span></p>
+    </div>
+  </div>
+  
+
+  <script>
+    // Flash message auto-hide
+    setTimeout(() => {
+      const flashMessages = document.querySelectorAll('.flash-message');
+      flashMessages.forEach(msg => {
+        msg.style.transition = "opacity 0.5s ease-out";
+        msg.style.opacity = "0";
+        setTimeout(() => msg.remove(), 500);
+      });
+    }, 2000);
+  
+    // Contact popup logic
+    const contactCard = document.getElementById('contact-card');
+    const emailSpan = document.getElementById('contact-email');
+    const descSpan = document.getElementById('contact-description');
+    const statusSpan = document.getElementById('contact-status');
+    const deptSpan = document.getElementById('contact-department');
+  
+    document.querySelectorAll('.view-btn').forEach(button => {
+      button.addEventListener('click', (e) => {
+        const card = e.target.closest('.grievance-card');
+        const email = "<%= currentUser.email %>";
+        const description = card.dataset.description || "N/A";
+        const status = card.dataset.status || "N/A";
+        const department = card.dataset.department || "N/A";
+  
+        emailSpan.textContent = email;
+        descSpan.textContent = description;
+        statusSpan.textContent = status;
+        deptSpan.textContent = department;
+  
+        contactCard.style.display = "block";
+      });
+    });
+  
+    function closeContactCard() {
+      contactCard.style.display = "none";
+    }
+  </script>
+  
+</body>
+</html>
+
+<!-- <div class="grievance-card">
+          <img src="https://img.icons8.com/ios-filled/50/000000/open-envelope.png" alt="Verified" />
+          <div class="grievance-info">
+            <h3>Verified Grievance Title</h3>
+            <p>To: Department Name</p>
+          </div>
+          <div class="grievance-id">ID: 230</div>
+          <button class="view-btn">View</button>
+        </div>
+    
+        <div class="grievance-card">
+          <img src="assets/8d236ec7581652b85c693cfa8346f90e.png" alt="Pending" />
+          <div class="grievance-info">
+            <h3>Pending Grievance Title</h3>
+            <p>To: Department Name</p>
+          </div>
+          <div class="grievance-id">ID: 258</div>
+          <button class="view-btn">View</button>
+        </div>
+    
+        <div class="grievance-card">
+          <img src="assets/71838cb9594e1a62167722540e091635.png" alt="Resolved" />
+          <div class="grievance-info">
+            <h3>Resolved Grievance Title</h3>
+            <p>To: Department Name</p>
+          </div>
+          <div class="grievance-id">ID: 239</div>
+          <button class="view-btn">View</button>
+        </div>
+      </div> -->

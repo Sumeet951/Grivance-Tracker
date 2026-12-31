@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify Complaints</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color:#f9f9f9;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #285348;
+      color: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+    }
+
+    .logo-section {
+      background-color: #18a7b5;
+      height: 100%;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .logo-main {
+      font-size: 26px;
+      margin-bottom: -4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      margin-left: 30px;
+      flex-grow: 1;
+    }
+
+    .nav-links a,
+    .profile-section a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .welcome-card {
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      padding: 20px;
+      width: 885px;
+      height: 100px;
+      margin: 3rem 0 0 292px;
+    }
+
+    .profile-icon img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+    }
+
+    .welcome-text {
+      margin-left: 15px;
+    }
+
+    .welcome-text p {
+      font-size: 14px;
+    }
+
+    .welcome-text h2 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .verify-heading {
+      display: flex;
+      align-items: center;
+      margin: 2.5rem 0 0 310px;
+    }
+
+    .verify-heading h2 {
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    .black-line {
+      border: 1px solid black;
+      width: 885px;
+      margin: 2rem 0 0 278px;
+    }
+
+    .grievance-card {
+      width: 885px;
+      height: 185px;
+      border: 1px solid #1FA684;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      margin: 2rem 0 0 278px;
+    }
+
+    .card-left {
+      display: flex;
+      gap: 15px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .card-info h3 {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .card-info p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .view-btn {
+      margin-top: 8px;
+      padding: 6px 20px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(to right, #00c9a7, #c1fcd3);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .top-row, .bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .accept-btn {
+      padding: 6px 14px;
+      background-color: limegreen;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .reject-btn {
+      padding: 6px 14px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+    }
+
+    .modal-content textarea {
+      width: 100%;
+      height: 80px;
+      border: 1px solid #1FA684;
+      border-radius: 4px;
+      padding: 8px;
+      resize: none;
+      font-size: 14px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .cancel-btn,
+    .reject-confirm-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .cancel-btn {
+      background-color: white;
+      color: #1FA684;
+      border: 1px solid #1FA684;
+    }
+
+    .reject-confirm-btn {
+      background-color: #e53935;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-section">
+      <div class="logo-text">
+        <div class="logo-main">te</div>
+        <div class="logo-sub">technovent</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="/home"><i class="fas fa-home"></i> Home</a>
+      <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+    </nav>
+    <div class="profile-section">
+      <a href="/profile"><i class="fas fa-user-circle"></i>
+        <% if (currentUser) { %>
+          <%= currentUser.firstname %>
+        <% } else { %>
+          Profile
+        <% } %>
+      </a>
+    </div>
+  </header>
+
+  <div class="welcome-card">
+    <div class="profile-icon">
+      <img src="https://img.icons8.com/ios-filled/50/000000/user-male-circle.png" alt="User Icon" />
+    </div>
+    <div class="welcome-text">
+      <p>Welcome,</p>
+      <h2><% if (currentUser) { %>
+        <%= currentUser.firstname %> <%=currentUser.lastname%>
+      <% } else { %>
+        Profile
+      <% } %></h2>
+    </div>
+  </div>
+
+  <div class="verify-heading">
+    <h2>Verify Complaints,</h2>
+  </div>
+  <div class="black-line"><hr></div>
+
+  <% for (let complaint of usersData) { %>
+    <% if (complaint.status !== 'Resolved' && complaint.status !== 'In Progress' && complaint.status !=='Rejected') { %>
+      <div class="grievance-card">
+        <div class="card-left">
+          <img src="https://img.icons8.com/fluency/48/mail.png" alt="Mail Icon" class="icon">
+          <div class="card-info">
+            <h3><%= complaint.title %></h3>
+            <p>To: <%= complaint.department %></p>
+            <button class="view-btn" onclick="openModal('<%= complaint._id %>')">View</button>
+          </div>
+        </div>
+  
+        <div class="card-right">
+          <div class="top-row">
+            <p><strong>ID:</strong> <%= complaint._id %></p>
+            <form method="post" action="/admin/<%=complaint._id%>">
+                <button class="accept-btn">Accept</button>
+            </form>
+          </div>
+          <div class="bottom-row">
+            <p>From: <%= complaint.user.username %></p>
+           <form method="post" action="/admin/reject/<%=complaint._id%>">
+            <button class="reject-btn" onclick="openModal('<%= complaint._id %>')">Reject</button>
+           </form>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Modal -->
+      <div id="rejectModal-<%= complaint._id %>" class="modal">
+        <div class="modal-content">
+          <span class="close" onclick="closeModal('<%= complaint._id %>')">&times;</span>
+          <h3><%= complaint.title %></h3>
+          <p><strong>From:</strong> <%= complaint.user.username %></p>
+          <p><strong>To:</strong> <%= complaint.department %></p>
+          <label for="reason-<%= complaint._id %>"><strong>Reason</strong></label>
+          <textarea id="reason-<%= complaint._id %>" placeholder="Enter Reason For rejection"></textarea>
+          <div class="modal-buttons">
+            <button class="cancel-btn" onclick="closeModal('<%= complaint._id %>')">Cancel</button>
+            <form method="post" action="/admin/reject/<%=complaint._id%>">
+              <button class="reject-confirm-btn">Reject</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  <% } %>
+  
+  <script>
+    function openModal(id) {
+      document.getElementById(`rejectModal-${id}`).style.display = "block";
+    }
+
+    function closeModal(id) {
+      document.getElementById(`rejectModal-${id}`).style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

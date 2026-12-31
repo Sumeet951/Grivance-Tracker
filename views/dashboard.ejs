@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grievance Tracker</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color:#f9f9f9;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #285348;
+      color: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+    }
+
+    .logo-section {
+      background-color: #18a7b5;
+      height: 100%;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .logo-main {
+      font-size: 26px;
+      margin-bottom: -4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      margin-left: 30px;
+      flex-grow: 1;
+    }
+
+    .nav-links a,
+    .profile-section a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .hero-text-box {
+      padding: 30px;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: rgba(47, 178, 145, 0.9);
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .hero-btn {
+      background: linear-gradient(to right, #30c997, #a8e063);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .hero-image img {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .create-container,
+    .search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .create-image img,
+    .search-image img {
+      max-width: 450px;
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .create-text,
+    .search-text {
+      max-width: 500px;
+      padding: 20px;
+    }
+
+    .create-text h2,
+    .track-text h2,
+    .search-text h2 {
+      font-size: 38px;
+      font-weight: 800;
+      color: rgba(47, 178, 145, 0.79);
+      margin-bottom: 20px;
+    }
+
+    .create-text p,
+    .track-text p,
+    .search-text p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .create-btn,
+    .verify-btn,
+    .search-btn {
+      background: linear-gradient(to right, #30c997, #a8e063);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .track-container {
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .track-text {
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+    }
+
+    .track-box {
+      border: 2px solid #18a7b5;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .track-flow {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      text-align: center;
+      max-width: 120px;
+    }
+
+    .step img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .step p {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .email-image{
+      height: 300px;
+      width: 615px;
+    }
+    .sidebar {
+            background-color: #2DD4BF; /* Match the sidebar color */
+            color: white;
+            width: 250px;
+            height: 100vh; /* Make it full height */
+            position: fixed; /* Stay in place during scrolling */
+            top: 0;
+            left: -250px; /* Initially hidden */
+            transition: left 0.3s ease-in-out;
+            padding-top: 60px; /* Account for the navbar */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000; /* Ensure it's on top */
+        }
+
+        .sidebar.open {
+            left: 0; /* Slide in when open class is added */
+        }
+
+        .sidebar-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-profile i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-profile span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .sidebar-menu {
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .sidebar-menu button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .sidebar-menu button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu button i {
+            font-size: 20px;
+        }
+
+        .sidebar-logout {
+            margin-top: auto;
+            padding: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .sidebar-logout button {
+            background-color: #DC3545; /* Red color for logout */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 80%;
+        }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-section">
+      <div class="logo-text">
+        <div class="logo-main">te</div>
+        <div class="logo-sub">technovent</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="/home"><i class="fas fa-home"></i> Home</a>
+      <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+    </nav>
+    <div class="profile-section">
+      <a href="/profile"><i class="fas fa-user-circle"></i>
+        <% if (currentUser) { %>
+          <%= currentUser.firstname %>
+        <% } else { %>
+          Profile
+        <% } %>
+      </a>
+      
+    </div>
+  </header>
+
+ 
+    <div class="hero-container">
+      <div class="hero-text-box">
+        <div class="hero-text">
+          <h1>Make Yourself<br>Heard</h1>
+          <p>
+            Register complaints for any government service, department, policy or simply register a suggestion.
+          </p>
+          <p>
+            Conveniently track your complaint, its status and any updates received all in one place!
+          </p>
+          <%if(!currentUser){%>
+          <form method="get" action="/signup">
+            <button class="hero-btn">Register Now!</button>
+          </form>
+          <%}%>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/5f0edcffa3cd0b18f16255bec94009a3.jpeg" alt="Protesters">
+      </div>
+    </div>
+ 
+    
+
+  <div class="create-container">
+    <div class="create-image">
+      <img src="assets/ed7680700dc881fd6c1d0abf017eb104.jpeg" alt="Complaints">
+    </div>
+    <div class="create-text">
+      <h2>Create<br>Complaints</h2>
+      <p>
+        Add title, type of complaint, and the department to which the complaint will be addressed with relevant description to easily register your complaint.
+      </p>
+      <form method="get" action="/register-complaint">
+        <button class="create-btn">Create Complaint</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="track-container">
+    <div class="track-text">
+      <h2>Track<br>Complaints</h2>
+      <p>
+        Track complaints, its status and all responses received for it. <br>
+        Simply enter complaint ID and user ID, or directly track it from your user profile.
+      </p>
+      <form method="get" action="/view-status">
+        <button class="verify-btn">Verify Status</button>
+      </form>
+    </div>
+    <!-- <div class="track-box">
+      <div class="track-flow"> -->
+        <img class="email-image" src="assets/79333d23ca7dfa51cf04b67299efbf3b.png" alt="">
+        <!-- <div class="step">
+          <img src="https://img.icons8.com/fluency/48/000000/new-post.png" alt="Received">
+          <p>①<br>Complaint<br>Received</p>
+        </div>
+        <div class="step">
+          <img src="https://img.icons8.com/ios-filled/50/000000/open-envelope.png" alt="Verified">
+          <p>②<br>Complaint<br>Verified</p>
+        </div>
+        <div class="step">
+          <img src="https://img.icons8.com/color/48/000000/new-post.png" alt="Pending">
+          <p>③<br>Complaint<br>Pending<br>Response</p>
+        </div>
+        <div class="step">
+          <img src="https://img.icons8.com/color/48/000000/ok.png" alt="Resolved">
+          <p>④<br>Complaint<br>Resolved</p>
+        </div>
+      </div> -->
+    <!-- </div>
+  </div> -->
+
+  <div class="search-container">
+    <div class="search-image">
+      <img src="assets/0743c1ca619ab3cc7fa40455ed1020e6.jpeg" alt="Search Departments" />
+    </div>
+    <div class="search-text">
+      <h2>Search<br>Departments</h2>
+      <p>
+        Search for any government department and directly register complaint or simply get their contact information.
+      </p>
+      <form method="get" action="/department">
+        <button class="search-btn">Search Department</button>
+      </form>
+    </div>
+  </div>
+  <div class="sidebar">
+    <div class="sidebar-profile">
+        <i class="fas fa-user-circle"></i>
+        <span><% if (currentUser) { %>
+          <%= currentUser.firstname %> <%= currentUser.lastname%>
+        <% } else { %>
+          Profile
+        <% } %></span>
+    </div>
+    <div class="sidebar-menu">
+        <form method="get" action="/register-complaint"">
+          <button><i class="fas fa-file-alt"></i> Register Complaint</button>
+        </form>
+        <form method="get" action="/department">
+          <button><i class="fas fa-search"></i> Search Department</button>
+        </form>
+        <form method="get" action="/view-status" >
+          <button><i class="fas fa-inbox"></i> View Complaints</button>
+        </form>
+        <form method="get" action="/department-search">
+          <button><i class="fas fa-info-circle"></i> Department Info</button>
+        </form>
+        <form method="get" action="/profile">
+          <button><i class="fas fa-user"></i> Profile</button>
+        </form>
+    </div>
+    <div class="sidebar-logout">
+        <form method="get" action="/logout">
+          <button><i class="fas fa-sign-out-alt"></i> Log Out</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const profileSection = document.querySelector('.profile-section');
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.getElementById('main-content'); // Get the main content area
+
+    profileSection.addEventListener('click', (event) => {
+        event.preventDefault(); // Prevent the default link behavior
+        sidebar.classList.toggle('open');
+    });
+
+    // Optional: Close the sidebar if the user clicks outside of it
+    document.addEventListener('click', (event) => {
+        if (!sidebar.contains(event.target) && !profileSection.contains(event.target) && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>

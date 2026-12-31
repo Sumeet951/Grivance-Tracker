@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        section {
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #219150;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">te Network</div>
+            <ul>
+                <li><a href="/home">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="/profile">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Make Yourself Heard</h1>
+        <p>Register complaints for any government service, department, or policy.</p>
+        <form action="/register-complaint">
+            <button>Register Now!</button>
+        </form>
+    </section>
+    <section class="create-complaints">
+        <h2>Create Complaints</h2>
+        <p>Add title, type of complaint, and the department to which it will be addressed.</p>
+        <button>Create Complaint</button>
+    </section>
+    <section class="track-complaints">
+        <h2>Track Complaints</h2>
+        <p>Track complaint status and responses received.</p>
+        <button>Verify Status</button>
+    </section>
+    <section class="search-departments">
+        <h2>Search Departments</h2>
+        <p>Search for any government department and directly register complaints.</p>
+        <button>Search Department</button>
+    </section>
+</body>
+</html>

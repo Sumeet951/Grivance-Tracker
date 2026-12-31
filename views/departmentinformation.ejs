@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+    <style>
+         * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color:#f9f9f9;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #285348;
+      color: white;
+      display: flex;
+      align-items: center;
+      height: 60px;
+      padding: 0 20px;
+    }
+
+    .logo-section {
+      background-color: #18a7b5;
+      height: 100%;
+      width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .logo-main {
+      font-size: 26px;
+      margin-bottom: -4px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      margin-left: 30px;
+      flex-grow: 1;
+    }
+
+    .nav-links a,
+    .profile-section a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    h2 {
+        margin: 30px 0 30px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 20px 0 15px 0;
+      border: 1px solid #75c9a0;
+      border-radius: 5px;
+    }
+    textarea {
+      height: 100px;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+    .row > div {
+      flex: 1;
+    }
+
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-section">
+          <div class="logo-text">
+            <div class="logo-main">te</div>
+            <div class="logo-sub">technovent</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="/home"><i class="fas fa-home"></i> Home</a>
+          <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+        </nav>
+        <div class="profile-section">
+          <a href="/profile"><i class="fas fa-user-circle"></i>
+            <% if (currentUser) { %>
+              <%= currentUser.firstname %>
+            <% } else { %>
+              Profile
+            <% } %>
+          </a>
+          
+        </div>
+      </header>
+      
+      <div class="container">
+        <h2>📋 Department Information</h2>
+        
+        <label for="department">Department</label>
+        <select id="department" onchange="updateInfo()">
+            <option value="">Select Department</option>
+            <option value="health">Health Department</option>
+            <option value="education">Education Department</option>
+            <option value="transport">Transport Department</option>
+            <option value="agriculture">Agriculture Department</option>
+            <option value="finance">Finance Department</option>
+            <option value="defense">Defense Department</option>
+            <option value="home">Home Department</option>
+            <option value="law">Law Department</option>
+            <option value="environment">Environment Department</option>
+            <option value="tourism">Tourism Department</option>
+            <option value="culture">Culture Department</option>
+            <option value="science">Science Department</option>
+            <option value="technology">Technology Department</option>
+            <option value="sports">Sports Department</option>
+            <option value="railways">Railways Department</option>
+            <option value="aviation">Aviation Department</option>
+            <option value="telecom">Telecom Department</option>
+            <option value="energy">Energy Department</option>
+            <option value="water">Water Department</option>
+            <option value="mining">Mining Department</option>
+            <option value="labor">Labor Department</option>
+            <option value="commerce">Commerce Department</option>
+            <option value="industry">Industry Department</option>
+            <option value="housing">Housing Department</option>
+            <option value="urban">Urban Department</option>
+            <option value="rural">Rural Department</option>
+            <option value="welfare">Welfare Department</option>
+            <option value="tribal">Tribal Department</option>
+            <option value="external">External Department</option>
+            <option value="internal">Internal Department</option>
+          </select>
+          
+    
+        <div class="row">
+          <div>
+            <label>Contact</label>
+            <input type="text" id="contact" readonly>
+          </div>
+          <div>
+            <label>Email ID</label>
+            <input type="text" id="email" readonly>
+          </div>
+        </div>
+    
+        <label>📍 Address</label>
+        <textarea id="address" readonly></textarea>
+    
+        <label>Guidelines</label>
+        <textarea id="guidelines" readonly></textarea>
+    
+        <label>Website</label>
+        <input type="text" id="website" readonly>
+      </div>
+    
+      <script>
+        const departmentData = {
+            "health": {
+        "contact": "0123-456789",
+        "email": "health@dept.gov.in",
+        "address": "Health Bhawan\nLine 2\nCity, State\nPIN - 123456",
+        "guidelines": "Visit https://health.gov.in/guidelines\n1. Register\n2. Verify\n3. Submit\n4. Await Response",
+        "website": "https://health.gov.in"
+      },
+      "education": {
+        "contact": "0456-789012",
+        "email": "education@dept.gov.in",
+        "address": "Shiksha Bhawan\nLine 2\nCity, State\nPIN - 654321",
+        "guidelines": "Visit https://edu.gov.in/guidelines\n1. Fill Form\n2. Upload Docs\n3. Pay Fee\n4. Confirmation",
+        "website": "https://edu.gov.in"
+      },
+      "transport": {
+        "contact": "0789-012345",
+        "email": "transport@dept.gov.in",
+        "address": "Transport Bhawan\nLine 2\nCity, State\nPIN - 789123",
+        "guidelines": "Visit https://transport.gov.in\n1. Login\n2. Apply Permit\n3. Track Status\n4. Print Certificate",
+        "website": "https://transport.gov.in"
+      },
+
+  "agriculture": {
+    "contact": "0398-712285",
+    "email": "agriculture@dept.gov.in",
+    "address": "Agriculture Bhawan\nLine 2\nCity, State\nPIN - 358438",
+    "guidelines": "Visit https://agriculture.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://agriculture.gov.in"
+  },
+  "finance": {
+    "contact": "0615-617367",
+    "email": "finance@dept.gov.in",
+    "address": "Finance Bhawan\nLine 2\nCity, State\nPIN - 810925",
+    "guidelines": "Visit https://finance.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://finance.gov.in"
+  },
+  "defense": {
+    "contact": "0310-445563",
+    "email": "defense@dept.gov.in",
+    "address": "Defense Bhawan\nLine 2\nCity, State\nPIN - 961523",
+    "guidelines": "Visit https://defense.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://defense.gov.in"
+  },
+  "home": {
+    "contact": "0381-263337",
+    "email": "home@dept.gov.in",
+    "address": "Home Bhawan\nLine 2\nCity, State\nPIN - 396943",
+    "guidelines": "Visit https://home.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://home.gov.in"
+  },
+  "law": {
+    "contact": "0163-825164",
+    "email": "law@dept.gov.in",
+    "address": "Law Bhawan\nLine 2\nCity, State\nPIN - 304692",
+    "guidelines": "Visit https://law.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://law.gov.in"
+  },
+  "environment": {
+    "contact": "0302-231171",
+    "email": "environment@dept.gov.in",
+    "address": "Environment Bhawan\nLine 2\nCity, State\nPIN - 183619",
+    "guidelines": "Visit https://environment.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://environment.gov.in"
+  },
+  "tourism": {
+    "contact": "0190-109538",
+    "email": "tourism@dept.gov.in",
+    "address": "Tourism Bhawan\nLine 2\nCity, State\nPIN - 915795",
+    "guidelines": "Visit https://tourism.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://tourism.gov.in"
+  },
+  "culture": {
+    "contact": "0649-336521",
+    "email": "culture@dept.gov.in",
+    "address": "Culture Bhawan\nLine 2\nCity, State\nPIN - 189393",
+    "guidelines": "Visit https://culture.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://culture.gov.in"
+  },
+  "science": {
+    "contact": "0497-115227",
+    "email": "science@dept.gov.in",
+    "address": "Science Bhawan\nLine 2\nCity, State\nPIN - 469354",
+    "guidelines": "Visit https://science.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://science.gov.in"
+  },
+  "technology": {
+    "contact": "0666-307472",
+    "email": "technology@dept.gov.in",
+    "address": "Technology Bhawan\nLine 2\nCity, State\nPIN - 859400",
+    "guidelines": "Visit https://technology.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://technology.gov.in"
+  },
+  "sports": {
+    "contact": "0530-785716",
+    "email": "sports@dept.gov.in",
+    "address": "Sports Bhawan\nLine 2\nCity, State\nPIN - 917060",
+    "guidelines": "Visit https://sports.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://sports.gov.in"
+  },
+  "railways": {
+    "contact": "0790-703394",
+    "email": "railways@dept.gov.in",
+    "address": "Railways Bhawan\nLine 2\nCity, State\nPIN - 945787",
+    "guidelines": "Visit https://railways.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://railways.gov.in"
+  },
+  "aviation": {
+    "contact": "0155-463121",
+    "email": "aviation@dept.gov.in",
+    "address": "Aviation Bhawan\nLine 2\nCity, State\nPIN - 651648",
+    "guidelines": "Visit https://aviation.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://aviation.gov.in"
+  },
+  "telecom": {
+    "contact": "0955-897858",
+    "email": "telecom@dept.gov.in",
+    "address": "Telecom Bhawan\nLine 2\nCity, State\nPIN - 234417",
+    "guidelines": "Visit https://telecom.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://telecom.gov.in"
+  },
+  "energy": {
+    "contact": "0907-365258",
+    "email": "energy@dept.gov.in",
+    "address": "Energy Bhawan\nLine 2\nCity, State\nPIN - 180375",
+    "guidelines": "Visit https://energy.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://energy.gov.in"
+  },
+  "water": {
+    "contact": "0611-273957",
+    "email": "water@dept.gov.in",
+    "address": "Water Bhawan\nLine 2\nCity, State\nPIN - 616606",
+    "guidelines": "Visit https://water.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://water.gov.in"
+  },
+  "mining": {
+    "contact": "0402-360151",
+    "email": "mining@dept.gov.in",
+    "address": "Mining Bhawan\nLine 2\nCity, State\nPIN - 651151",
+    "guidelines": "Visit https://mining.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://mining.gov.in"
+  },
+  "labor": {
+    "contact": "0797-910848",
+    "email": "labor@dept.gov.in",
+    "address": "Labor Bhawan\nLine 2\nCity, State\nPIN - 813224",
+    "guidelines": "Visit https://labor.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://labor.gov.in"
+  },
+  "commerce": {
+    "contact": "0235-674859",
+    "email": "commerce@dept.gov.in",
+    "address": "Commerce Bhawan\nLine 2\nCity, State\nPIN - 201877",
+    "guidelines": "Visit https://commerce.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://commerce.gov.in"
+  },
+  "industry": {
+    "contact": "0738-837054",
+    "email": "industry@dept.gov.in",
+    "address": "Industry Bhawan\nLine 2\nCity, State\nPIN - 971682",
+    "guidelines": "Visit https://industry.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://industry.gov.in"
+  },
+  "housing": {
+    "contact": "0386-957632",
+    "email": "housing@dept.gov.in",
+    "address": "Housing Bhawan\nLine 2\nCity, State\nPIN - 970205",
+    "guidelines": "Visit https://housing.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://housing.gov.in"
+  },
+  "urban": {
+    "contact": "0497-878639",
+    "email": "urban@dept.gov.in",
+    "address": "Urban Bhawan\nLine 2\nCity, State\nPIN - 914411",
+    "guidelines": "Visit https://urban.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://urban.gov.in"
+  },
+  "rural": {
+    "contact": "0105-894463",
+    "email": "rural@dept.gov.in",
+    "address": "Rural Bhawan\nLine 2\nCity, State\nPIN - 620190",
+    "guidelines": "Visit https://rural.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://rural.gov.in"
+  },
+  "welfare": {
+    "contact": "0589-250714",
+    "email": "welfare@dept.gov.in",
+    "address": "Welfare Bhawan\nLine 2\nCity, State\nPIN - 107292",
+    "guidelines": "Visit https://welfare.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://welfare.gov.in"
+  },
+  "tribal": {
+    "contact": "0966-634462",
+    "email": "tribal@dept.gov.in",
+    "address": "Tribal Bhawan\nLine 2\nCity, State\nPIN - 779031",
+    "guidelines": "Visit https://tribal.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://tribal.gov.in"
+  },
+  "external": {
+    "contact": "0319-185286",
+    "email": "external@dept.gov.in",
+    "address": "External Bhawan\nLine 2\nCity, State\nPIN - 650123",
+    "guidelines": "Visit https://external.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://external.gov.in"
+  },
+  "internal": {
+    "contact": "0111-429298",
+    "email": "internal@dept.gov.in",
+    "address": "Internal Bhawan\nLine 2\nCity, State\nPIN - 687877",
+    "guidelines": "Visit https://internal.gov.in/guidelines\n1. Step A\n2. Step B\n3. Step C\n4. Step D",
+    "website": "https://internal.gov.in"
+  }
+};
+        function updateInfo() {
+          const dept = document.getElementById("department").value;
+          const info = departmentData[dept];
+    
+          document.getElementById("contact").value = info?.contact || "";
+          document.getElementById("email").value = info?.email || "";
+          document.getElementById("address").value = info?.address || "";
+          document.getElementById("guidelines").value = info?.guidelines || "";
+          document.getElementById("website").value = info?.website || "";
+        }
+      </script>
+</body>
+</html>

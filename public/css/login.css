@@ -1,0 +1,196 @@
+body
+{
+    display: flex;
+    width: 90rem;
+    padding-bottom: 19.125rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 5.5rem;
+
+    background: rgb(72, 235, 195);   
+}
+
+.contentframe
+{
+    display: flex;
+    margin-top: 8.62rem;
+    width: 66.5625rem;
+    height: 36.25rem;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6.125rem;
+
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.60);
+}
+
+.leftframe
+{
+    width: 21.625rem;
+    height: 28.125rem;
+}
+
+.heading
+{
+    display: flex;
+    width: 21.625rem;
+    height: 4.125rem;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+
+    color: #000;
+    text-align: center;
+    font-family: "Open Sans";
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.usernameframe
+{
+    position:absolute;
+    width: 21.625rem;
+    height: 6.375rem;
+    top: 18.88rem;
+}
+
+.inputhead
+{
+    color: #000;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-left: 0.5rem;
+}
+
+.inputfield
+{
+    box-sizing: border-box;
+    width: 21.5rem;
+    height: 3.125rem;
+    margin-top: 0.81rem;
+    padding-left: 1.56rem;
+    padding-right: 1.56rem;
+
+    border-radius: 1.875rem;
+    border: 1px solid #2BAB83;
+    background: #FFF;
+
+    color: #000;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+}
+
+.passwordframe
+{
+    position: absolute;
+    width: 21.5rem;
+    height: 6.4375rem;
+    top: 27.31rem;
+}
+
+.eye
+{
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    left: 19rem;
+    top: -2.65rem;
+}
+
+.loginbutt
+{
+    position:absolute;
+    width: 10.3125rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    top: 36.72rem;
+    
+    color: #FFF;    
+    text-align: center;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    background-image: linear-gradient(90deg, #1DA684 0%, rgba(190, 220, 124, 0.99) 98.66%);
+    border-radius: 1.875rem;
+    border: 0;
+}
+
+.signupframe
+{
+    position: absolute;
+    top: 35.7rem;
+    left: 29.5rem;
+    width: 10.3125rem;
+    height: 5.8125rem;
+}
+
+.message
+{
+    margin-bottom: 0.25rem;
+
+    color: #000;
+    font-family: "Open Sans";
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    text-align: center;
+}
+
+.signupbutt
+{
+    width: 10.3125rem;
+    height: 2.5rem;
+
+    border-radius: 1.875rem;
+    border: 1px solid #2BAB83;
+    background: rgba(255, 255, 255, 0.60);
+
+    color: #171414;
+    text-align: center;
+    font-family: "Open Sans";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.loginimg
+{
+    width: 32.8125rem;
+    height: 36.25rem;
+
+    border-radius: 1.25rem;
+}
+.flash-message {
+    margin: 20px auto;
+    padding: 12px 20px;
+    border-radius: 8px;
+    width: fit-content;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .flash-message.success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  
+  .flash-message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  
+  
+  

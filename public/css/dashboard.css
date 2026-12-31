@@ -1,0 +1,260 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  body {
+    background-color: #fff;
+    color: #333;
+  }
+  .navbar {
+    background-color: #285348;
+    color: white;
+    display: flex;
+    align-items: center;
+    height: 60px;
+  }
+  
+  .logo-section {
+    background-color: #18a7b5;
+    height: 100%;
+    width: 100px;
+    margin-left: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .logo-text {
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  
+  .logo-main {
+    font-size: 26px;
+    margin-bottom: -4px;
+  }
+  
+  .logo-sub {
+    font-size: 10px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 25px;
+    margin-left: 30px;
+    flex-grow: 1;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  a{
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 20px;
+  }
+  
+  
+  /* Hero Section */
+  .hero-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 40px;
+    flex-wrap: wrap;
+  }
+  
+  .hero-text {
+    max-width: 500px;
+  }
+  
+  .hero-text h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(47, 178, 145, 0.9);
+    margin-bottom: 20px;
+  }
+  
+  .hero-text p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+  
+  .hero-btn {
+    background: linear-gradient(to right, #30c997, #a8e063);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .hero-image img {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  /* Create Complaints Section */
+  .create-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 40px;
+    flex-wrap: wrap;
+  }
+  
+  .create-image img {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .create-text {
+    max-width: 500px;
+    padding: 20px;
+  }
+  
+  .create-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(47, 178, 145, 0.79);
+    margin-bottom: 20px;
+  }
+  
+  .create-text p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  
+  .create-btn {
+    background: linear-gradient(to right, #30c997, #a8e063);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  /* Track Complaints */
+  .track-container {
+    padding: 60px 40px;
+  }
+  
+  .track-text {
+    max-width: 600px;
+    margin-bottom: 30px;
+  }
+  
+  .track-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(47, 178, 145, 0.79);
+    margin-bottom: 20px;
+  }
+  
+  .track-text p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+  
+  .verify-btn {
+    background: linear-gradient(to right, #30c997, #a8e063);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .track-flow {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .step {
+    text-align: center;
+    max-width: 120px;
+  }
+  
+  .step img {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .step p {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  
+  /* Search Departments Section */
+  .search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 40px;
+    flex-wrap: wrap;
+  }
+  
+  .search-image img {
+    max-width: 450px;
+    width: 100%;
+    border-radius: 8px;
+  }
+  
+  .search-text {
+    max-width: 500px;
+    padding: 20px;
+  }
+  
+  .search-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(47, 178, 145, 0.79);
+    margin-bottom: 20px;
+  }
+  
+  .search-text p {
+    font-size: 18px;
+    color: rgba(72, 235, 194, 0.79);
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  
+  .search-btn {
+    background: linear-gradient(to right, #30c997, #a8e063);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
