@@ -21,7 +21,9 @@ const app = express();
 // Database Connection
 async function main() {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/grievance");
+    await mongoose.connect(
+            process.env.MONGO_URL || "mongodb://127.0.0.1:27017/grievance"
+        );
     console.log("✅ Database Connected Successfully");
   } catch (err) {
     console.error("❌ Database Connection Error:", err);
